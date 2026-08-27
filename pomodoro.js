@@ -62,6 +62,23 @@ document.getElementById('resetbutton').addEventListener('click', () => {
     updateDisplay();
 });
 
+function saveState() {
+    localStorage.setItem('pomodoroState', JSON.stringify(state));
+}
+
+function loadState() {
+    const savedState = localStorage.getItem('pomodoroState');
+    if (savedState) {
+        Object.assign(state, JSON.parse(savedState));
+        updateDisplay();
+        if (state.isRunning) {
+            state.intervalID = setInterval(tick, 1000);
+        }
+    }
+}
+
+loadState();
+
 
 
 
